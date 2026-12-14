@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="page-heading">
+            <span class="eyebrow">Sudut baca kita</span>
+            <h1 class="title">Koleksi Buku</h1>
+            <p class="subtitle">Simpan cerita dan ilmu favoritmu di sini.</p>
+        </header>
+        <div class="list-toolbar">
+            <a href="{{ url_for('add') }}" class="btn btn-primary">＋ Tambah Buku</a>
+        </div>
+
+        {% if books %}
+        <div class="card-list">
+            {% for book in books %}
+            <div class="card">
+                <h2>{{ book["judul"] }}</h2>
+                <p>{{ book["penulis"] }}</p>
+                <div class="card-actions">
+                    <a href="{{ url_for('edit', id=book['id']) }}" class="btn btn-edit">Edit</a>
+                    <a href="{{ url_for('delete', id=book['id']) }}" class="btn btn-danger"
+                       onclick="return confirm('Hapus buku ini?')">Hapus</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty">Belum ada buku</p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="page-heading">
+            <span class="eyebrow">Tambah koleksi baru</span>
+            <h1 class="title">Buku Baru</h1>
+            <p class="subtitle">Yuk, catat satu cerita baru untuk rak bukumu.</p>
+        </header>
+        <form method="POST" class="form">
+            <label for="judul">Judul buku</label>
+            <input id="judul" type="text" name="judul" placeholder="Contoh: Laskar Pelangi" required>
+
+            <label for="penulis">Nama penulis</label>
+            <input id="penulis" type="text" name="penulis" placeholder="Contoh: Andrea Hirata" required>
+
+            <div class="form-actions">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Kembali</a>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="page-heading">
+            <span class="eyebrow">Perbarui koleksi</span>
+            <h1 class="title">Edit Buku</h1>
+            <p class="subtitle">Ada yang mau diperbarui? Silakan ubah detail bukunya.</p>
+        </header>
+        <form method="POST" class="form">
+            <label for="judul">Judul buku</label>
+            <input id="judul" type="text" name="judul" value="{{ book['judul'] }}" required>
+
+            <label for="penulis">Nama penulis</label>
+            <input id="penulis" type="text" name="penulis" value="{{ book['penulis'] }}" required>
+
+            <div class="form-actions">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Kembali</a>
+                <button type="submit" class="btn btn-primary">Update</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
